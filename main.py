@@ -154,6 +154,25 @@ def predict_price():
     print(f"\n예상 1박 가격: €{price:,.2f}")
 
 
+def calculate_cost():
+
+    print("\n[숙박 총비용 계산]")
+
+    result = get_hotel_info()
+
+    if result is None:
+        return
+
+    info, nights = result
+
+    price = round(max(0, model.predict(info)[0]), 2)
+    total = round(price * nights, 2)
+
+    print(f"\n예상 1박 가격: €{price:,.2f}")
+    print(f"숙박 일수: {nights}박")
+    print(f"예상 총 숙박비: €{total:,.2f}")
+    print("※ 세금 및 추가 요금 제외")
+
 # 5. 메뉴 실행
 def main():
 
@@ -161,12 +180,15 @@ def main():
     print("   호텔 숙박 가격 예측 시스템")
     print("================================")
     print("1. 호텔 숙박 가격 예측")
+    print("2. 숙박 총비용 계산")
     print("0. 프로그램 종료")
 
     choice = input("\n메뉴 선택: ").strip()
 
     if choice == "1":
         predict_price()
+    elif choice == "2":
+        calculate_cost()
     elif choice == "0":
         print("프로그램을 종료합니다.")
     else:
